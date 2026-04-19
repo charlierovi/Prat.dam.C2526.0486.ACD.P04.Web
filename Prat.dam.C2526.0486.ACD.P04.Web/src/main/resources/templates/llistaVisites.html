@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:insert="fragments/head"></th:block>
+</head>
+<body>
+    <div class="container">
+
+        <th:block th:insert="fragments/capcelera :: div"></th:block>
+
+        <h2>Llista de visites mediques</h2>
+
+        <br>
+        <div class="prat-table-scroll">
+            <table class="table table-stripped">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nom pacient</th>
+                        <th>Nom metge</th>
+                        <th>Data</th>
+                        <th>Diagnòstic</th>
+                        <th colspan="3"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="visita : ${key_llista_visites}">
+                        <td th:text="${visita.idVisita}"></td>
+                        <td th:text="${visita.nomPacient}"></td>
+                        <td th:text="${visita.nomMetge}"></td>
+                        <td th:text="${visita.data}"></td>
+                        <td th:text="${visita.diagnostic}"></td>
+                        <td>
+                            <a class="btn btn-outline-info"
+                               th:href="@{/visites/Consulta/__${visita.idVisita}__}" role="button">Veure</a>
+                            <a class="btn btn-outline-warning"
+                               th:href="@{/visites/Modifica/__${visita.idVisita}__}" role="button">Editar</a>
+                            <a class="btn btn-outline-danger"
+                               th:href="@{/visites/Elimina/__${visita.idVisita}__}" role="button"
+                               onclick="return confirm('Confirma que vols eliminar aquesta visita');">Eliminar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+        <a class="btn btn-outline-primary" th:href="@{/visites/Nova}">Nova visita</a>
+
+        <footer>
+            <th:block th:insert="fragments/peu :: div"></th:block>
+        </footer>
+    </div>
+</body>
+</html>

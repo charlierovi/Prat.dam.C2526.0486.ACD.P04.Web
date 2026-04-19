@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:insert="fragments/head"></th:block>
+</head>
+<body>
+    <div class="container">
+        <th:block th:insert="fragments/capcelera :: div"></th:block>
+
+        <h2>Aplicació de visites mediques</h2>
+        <a href="/visites/crud">Accedir al CRUD de visites mediques</a>
+    </div>
+
+    <footer>
+        <th:block th:insert="fragments/peu :: div"></th:block>
+    </footer>
+</body>
+</html>

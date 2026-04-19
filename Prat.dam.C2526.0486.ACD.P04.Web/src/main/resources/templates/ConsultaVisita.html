@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <th:block th:insert="fragments/head"></th:block>
+</head>
+<body>
+    <div class="container">
+        <div th:insert="fragments/capcelera :: div"></div>
+
+        <h3>Consulta visita medica</h3>
+
+        <form th:object="${key_visita_formulari}" method="get"
+              th:action="@{/visites/crud}">
+
+            <input type="hidden" th:field="*{idVisita}">
+
+            <div class="form-group">
+                <label>Nom pacient</label>
+                <input type="text" th:field="*{nomPacient}" disabled>
+                <br>
+
+                <label>Nom metge</label>
+                <input type="text" th:field="*{nomMetge}" disabled>
+                <br>
+
+                <label>Data</label>
+                <input type="date" th:field="*{data}" disabled>
+                <br>
+
+                <label>Diagnòstic</label>
+                <textarea th:field="*{diagnostic}" disabled></textarea>
+                <br>
+            </div>
+
+            <button type="submit" class="btn btn-outline-dark">Tornar</button>
+        </form>
+    </div>
+
+    <footer>
+        <th:block th:insert="fragments/peu :: div"></th:block>
+    </footer>
+</body>
+</html>
